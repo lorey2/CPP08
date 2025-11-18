@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.cpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lorey <loic.rey.vs@gmail.com>              +#+  +:+       +#+        */
+/*   By: lorey <lorey@student.42lausanne.ch>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/02/13 18:05:26 by lorey             #+#    #+#             */
-/*   Updated: 2025/06/19 14:52:56 by lorey            ###   LAUSANNE.ch       */
+/*   Created: 2025/11/18 14:26:47 by lorey             #+#    #+#             */
+/*   Updated: 2025/11/18 14:29:19 by lorey            ###   LAUSANNE.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,8 @@
 #include <list>
 
 
+
+// we use * because easyfind return an iterator.
 void testVector(){
 	std::cout	<<	"~~~~~~~~~~~~~~~~~~~~~" << "\n"
 				<<	"|| Testing vectors ||" << "\n"
@@ -27,10 +29,28 @@ void testVector(){
 		vect.push_back(i);
 	}
 	try{
-		std::cout << *easyfind(vect, 5) << std::endl;
+		std::cout << *easyfind(vect, 4) << std::endl;
 		std::cout << *easyfind(vect, 20) << std::endl;
 	}
 	catch (std::exception &e){
+		std::cout << e.what() << std::endl;
+	}
+}
+
+void testConstVector() {
+	std::cout   <<	 "~~~~~~~~~~~~~~~~~~~~~~~~~~~" << "\n"
+				<<	 "|| Testing CONST vector  ||" << "\n"
+				<<	 "~~~~~~~~~~~~~~~~~~~~~~~~~~~" << std::endl;
+
+	int staticValues[] = {0, 1, 2, 3, 5};
+
+	const std::vector<int> constVect(staticValues, staticValues + 5);
+
+	try {
+		std::cout << *easyfind(constVect, 5) << std::endl;
+		std::cout << *easyfind(constVect, 20) << std::endl;
+	}
+	catch (std::exception &e) {
 		std::cout << e.what() << std::endl;
 	}
 }
@@ -58,13 +78,13 @@ void testDeque(){
 				<<	"|| Testing deck ||" << "\n"
 				<<	"~~~~~~~~~~~~~~~~~~" << std::endl;
 
-	std::list<int> list;
+	std::deque<int> deque;
 	for (int i = 0; i < 10; i++){
-		list.push_back(i);
+		deque.push_back(i);
 	}
 	try{
-		std::cout << *easyfind(list, 7) << std::endl;
-		std::cout << *easyfind(list, 20) << std::endl;
+		std::cout << *easyfind(deque, 7) << std::endl;
+		std::cout << *easyfind(deque, 20) << std::endl;
 	}
 	catch (std::exception &e){
 		std::cout << e.what() << std::endl;
@@ -73,6 +93,7 @@ void testDeque(){
 
 int main(){
 	testVector();
-	testDeque();
+	testConstVector();
 	testList();
+	testDeque();
 }

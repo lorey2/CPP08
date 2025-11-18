@@ -6,7 +6,7 @@
 /*   By: lorey <lorey@student.42lausanne.ch>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/19 15:05:15 by lorey             #+#    #+#             */
-/*   Updated: 2025/06/19 16:42:56 by lorey            ###   LAUSANNE.ch       */
+/*   Updated: 2025/11/18 14:35:55 by lorey            ###   LAUSANNE.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,21 +39,21 @@ Span::~Span(){
 
 void Span::addNumber(int n){
 	if (this->_vect.size() >= _N){
-		throw;
+		throw FullContainerException();
 	}
 	this->_vect.push_back(n);
 }
 
 void Span::addNumber(std::vector<int>::iterator begin, std::vector<int>::iterator end){
 	if (this->_vect.size() + std::distance(begin, end) > this->_N){
-		throw;
+		throw FullContainerException();
 	}
 	this->_vect.insert(this->_vect.end(), begin, end);
 }
 
 unsigned int Span::shortestSpan(){
 	if (this->_vect.size() <= 1)
-		throw;
+		throw NotEnoughNumbersException();
 	std::sort(this->_vect.begin(), this->_vect.end());
 	int min = this->_vect[1] - this->_vect[0];
 	for (unsigned int i = 1; i < this->_vect.size(); i++){
@@ -66,7 +66,7 @@ unsigned int Span::shortestSpan(){
 
 unsigned int Span::longestSpan(){
 	if (this->_vect.size() <= 1)
-		throw;
+		throw NotEnoughNumbersException();
 	std::sort(this->_vect.begin(), this->_vect.end());
 	return(this->_vect[this->_vect.size() - 1] - this->_vect[0]);
 }

@@ -6,12 +6,12 @@
 /*   By: lorey <lorey@student.42lausanne.ch>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/18 18:34:30 by lorey             #+#    #+#             */
-/*   Updated: 2025/06/20 14:46:50 by lorey            ###   LAUSANNE.ch       */
+/*   Updated: 2025/11/18 16:12:14 by lorey            ###   LAUSANNE.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <iostream>
-#include <MutantStack.hpp>
+#include "MutantStack.hpp"
 #include <list>
 #include <vector>
 #include <deque>
@@ -42,6 +42,8 @@ void testMutantStack(){
 		std::cout << *it << std::endl;
 		++it;
 	}
+	//this line show that we can copy constructor our mutant stack in a 'normal'
+	//stack
 	std::stack<int> s(mstack);
 }
 
@@ -68,7 +70,6 @@ void sameWithList(){
 		std::cout << *it << std::endl;
 		++it;
 	}
-	// std::stack<int> s(mstack);
 }
 
 void sameWithVect(){
@@ -94,7 +95,6 @@ void sameWithVect(){
 		std::cout << *it << std::endl;
 		++it;
 	}
-	// std::stack<int> s(mstack);
 }
 
 void sameWithDeque(){
@@ -120,7 +120,6 @@ void sameWithDeque(){
 		std::cout << *it << std::endl;
 		++it;
 	}
-	// std::stack<int> s(mstack);
 }
 
 int main()

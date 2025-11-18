@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: lorey <lorey@student.42lausanne.ch>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/06/19 14:28:51 by lorey             #+#    #+#             */
-/*   Updated: 2025/06/19 14:37:57 by lorey            ###   LAUSANNE.ch       */
+/*   Created: 2025/11/18 14:22:51 by lorey             #+#    #+#             */
+/*   Updated: 2025/11/18 14:23:52 by lorey            ###   LAUSANNE.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,18 @@ class NotFoundException : public std::exception{
 template <typename T>
 typename T::iterator easyfind(T &container, int n){
 	typename T::iterator it;
+
+	it = std::find(container.begin(), container.end(), n);
+	if (it == container.end())
+		throw NotFoundException();
+	return (it);
+}
+
+
+//just for const container
+template <typename T>
+typename T::const_iterator easyfind(const T &container, int n) {
+	typename T::const_iterator it;
 
 	it = std::find(container.begin(), container.end(), n);
 	if (it == container.end())

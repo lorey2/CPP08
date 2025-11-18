@@ -1,4 +1,4 @@
-NAME			=	ex01
+NAME			=	mutated
 
 SRC_DIR		=	./src/
 OBJ_DIR		=	obj/
